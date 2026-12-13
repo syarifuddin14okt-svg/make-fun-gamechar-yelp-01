@@ -2,11 +2,11 @@
 
 # Your Game Character's One-Line Yelp Review of How You Play
 
-> ★☆☆☆☆ Would not respawn for him again: he hoards 99 health potions, dies clutching every one, then blames me for not healing.
+> ★☆☆☆☆ Skipped my dad's funeral cutscene to loot his coffin, then Googled 'why is she mad at me?' — sir, you stole his sword mid-eulogy.
 
 ## Why it works
 
-The one-star rating lands instantly, then the review names a painfully specific player habit: hoarding every health potion until death. "Would not respawn for him again" twists Yelp's "would not return" into character voice, and the closing blame-shift makes the player, not the character, the real boss fight.
+The one-star rating lands instantly, then the review names a painfully specific player habit: skipping cutscenes to loot everything in sight. The escalating beats — funeral, coffin, a clueless Google search — build to the closing "sir," which delivers the verdict in pure Yelp-review voice.
 
 ## Run
 

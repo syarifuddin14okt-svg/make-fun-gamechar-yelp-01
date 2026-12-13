@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "★☆☆☆☆ Would not respawn for him again: he hoards 99 health potions, dies clutching every one, then blames me for not healing.";
+  "★☆☆☆☆ Skipped my dad's funeral cutscene to loot his coffin, then Googled 'why is she mad at me?' — sir, you stole his sword mid-eulogy.";
 
 if (line !== line.trim()) {
   throw new Error("Entry must be trimmed.");
