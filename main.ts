@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "★☆☆☆☆ Skipped my dad's funeral cutscene to loot his coffin, then Googled 'why is she mad at me?' — sir, you stole his sword mid-eulogy.";
+  "★★☆☆☆ Hoarded 99 elixirs 'for the final boss,' died clutching all 99, then blamed my build — sir, I AM the build. You just never fed me. Would not respawn.";
 
 if (line !== line.trim()) {
   throw new Error("Entry must be trimmed.");
@@ -15,6 +15,9 @@ if (line.length === 0 || line.length > 199) {
 }
 if (!/^[★☆]{5}\s/.test(line)) {
   throw new Error("Entry must open with a five-star Yelp-style rating.");
+}
+if (line.includes("  ")) {
+  throw new Error("Entry must not contain double spaces.");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "/output";

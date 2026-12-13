@@ -2,11 +2,11 @@
 
 # Your Game Character's One-Line Yelp Review of How You Play
 
-> ★☆☆☆☆ Skipped my dad's funeral cutscene to loot his coffin, then Googled 'why is she mad at me?' — sir, you stole his sword mid-eulogy.
+> ★★☆☆☆ Hoarded 99 elixirs 'for the final boss,' died clutching all 99, then blamed my build — sir, I AM the build. You just never fed me. Would not respawn.
 
 ## Why it works
 
-The one-star rating lands instantly, then the review names a painfully specific player habit: skipping cutscenes to loot everything in sight. The escalating beats — funeral, coffin, a clueless Google search — build to the closing "sir," which delivers the verdict in pure Yelp-review voice.
+The two-star rating lands instantly, then the review names the most universal player habit in gaming: hoarding every elixir "for the final boss" and dying with a full inventory. The beats escalate — 99 hoarded, 99 clutched in death, blame deflected onto "my build" — before the character fires back ("I AM the build") and closes with the pure Yelp verdict: "Would not respawn."
 
 ## Run
 
