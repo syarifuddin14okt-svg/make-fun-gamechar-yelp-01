@@ -2,20 +2,39 @@
 
 # Your Game Character's One-Line Yelp Review of How You Play
 
-> ★★☆☆☆ Hoarded 99 elixirs 'for the final boss,' died clutching all 99, then blamed my build — sir, I AM the build. You just never fed me. Would not respawn.
+> ★★☆☆☆ Would not respawn here again: he checks every empty chest twice for loot, then dies to the same trap carrying 47 potions saved 'for later.' The trap knows us.
 
 ## Why it works
 
-The two-star rating lands instantly, then the review names the most universal player habit in gaming: hoarding every elixir "for the final boss" and dying with a full inventory. The beats escalate — 99 hoarded, 99 clutched in death, blame deflected onto "my build" — before the character fires back ("I AM the build") and closes with the pure Yelp verdict: "Would not respawn."
+The joke is told from inside the save file: the character is not reviewing a
+game, he is reviewing his employer. Two stars is the perfect Yelp register —
+not rage-quit furious, just tired and specific. The concrete habit does the
+heavy lifting: double-checking empty chests while hoarding 47 potions for a
+"later" that never comes is instantly recognizable to anyone who has played
+an RPG. Dying to the *same* trap turns the complaint into a pattern, and the
+closing tag — "The trap knows us" — lands as the weary punchline of someone
+who has respawned there far too often.
 
 ## Run
 
+Requires Node.js 22 or newer. No dependencies.
+
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out-gamechar-yelp node main.ts
+node main.ts
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`) and logs the line with its character count. Node 22, standard library only.
+This validates the line (single line, trimmed, 1–199 characters, opens with a
+5-character ★/☆ rating, single spaces), writes it to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`), and prints the
+line with its character count.
+
+To write somewhere else:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
+cat /tmp/out/entry.txt
+```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT

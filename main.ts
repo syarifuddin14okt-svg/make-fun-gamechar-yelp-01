@@ -1,28 +1,36 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const line =
-  "★★☆☆☆ Hoarded 99 elixirs 'for the final boss,' died clutching all 99, then blamed my build — sir, I AM the build. You just never fed me. Would not respawn.";
+  "★★☆☆☆ Would not respawn here again: he checks every empty chest twice for loot, then dies to the same trap carrying 47 potions saved 'for later.' The trap knows us.";
 
-if (line !== line.trim()) {
-  throw new Error("Entry must be trimmed.");
-}
-if (line.includes("\n") || line.includes("\r")) {
-  throw new Error("Entry must be a single line.");
-}
-if (line.length === 0 || line.length > 199) {
-  throw new Error(`Entry must be 1-199 characters; got ${line.length}.`);
-}
-if (!/^[★☆]{5}\s/.test(line)) {
-  throw new Error("Entry must open with a five-star Yelp-style rating.");
-}
-if (line.includes("  ")) {
-  throw new Error("Entry must not contain double spaces.");
+function validate(text: string): void {
+  if (text !== text.trim()) {
+    throw new Error("Line must be trimmed.");
+  }
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("Line must be a single line.");
+  }
+  if (text.length < 1 || text.length > 199) {
+    throw new Error(`Line must be 1..199 characters, got ${text.length}.`);
+  }
+  if (!/^[★☆]{5} /.test(text)) {
+    throw new Error("Line must open with a 5-character ★/☆ star rating.");
+  }
+  const stars = [...text.slice(0, 5)];
+  if (!stars.includes("★") || !stars.includes("☆")) {
+    throw new Error("Rating must mix filled and empty stars for Yelp energy.");
+  }
+  if (text.includes("  ") || text.includes("\t")) {
+    throw new Error("Line must use single spaces and no tabs.");
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), `${line}\n`, "utf8");
+validate(line);
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+await mkdir(outputDir, { recursive: true });
+await writeFile(join(outputDir, "entry.txt"), line + "\n", "utf8");
 
 console.log(line);
-console.log(`chars: ${line.length}`);
+console.log(`${line.length} characters`);
